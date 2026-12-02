@@ -174,6 +174,10 @@ def render_styles() -> None:
         [role="dialog"] [data-testid="stWidgetLabel"] p {
             color: #172a3a !important;
         }
+        [data-testid="stAlertContentSuccess"] [data-testid="stMarkdownContainer"],
+        [data-testid="stAlertContentSuccess"] [data-testid="stMarkdownContainer"] p {
+            color: #ffffff !important;
+        }
         [role="dialog"] input,
         [role="dialog"] [data-baseweb="select"] > div {
             background: #ffffff !important;
@@ -629,14 +633,15 @@ def run_dashboard() -> None:
     st.sidebar.caption("Assess one customer at a time.")
     st.sidebar.markdown("### Scoring options")
     model_name = st.sidebar.selectbox("Prediction model", list(MODEL_FILES))
-    threshold = st.sidebar.slider(
+    threshold_percent = st.sidebar.slider(
         "Classify as higher risk from",
-        min_value=0.1,
-        max_value=0.9,
-        value=0.5,
-        step=0.05,
+        min_value=0,
+        max_value=100,
+        value=50,
+        step=5,
         format="%.0f%%",
     )
+    threshold = threshold_percent / 100
     st.sidebar.caption("The classification threshold can be adjusted for your team’s follow-up capacity.")
 
     render_welcome()
